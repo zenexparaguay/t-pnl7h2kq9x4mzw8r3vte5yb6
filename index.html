@@ -651,7 +651,7 @@ function showStamp(){
   if(!lastTs)return;const min=(Date.now()-lastTs)/60000;
   $('upd').innerHTML=(min>45?'<span style="color:#ffc95c">⚠ </span>':'')+'Actualizado '+fmtH(new Date(lastTs));
 }
-async function tick(){
+async function pull(){
   if(!KEY)return;const t=await grab();if(!t)return;
   try{apply(await dec(t,KEY));}catch(e){}
 }
@@ -664,7 +664,7 @@ function syncRec(){}
 /* pantalla completa automática */
 function goFS(){try{if(KEY&&!document.fullscreenElement&&document.documentElement.requestFullscreen){const r=document.documentElement.requestFullscreen({navigationUI:'hide'});if(r&&r.catch)r.catch(()=>{});}}catch(e){}}
 setTimeout(goFS,8000);setTimeout(goFS,30000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){setTimeout(goFS,1500);tick();}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){setTimeout(goFS,1500);pull();}});
 addEventListener('pointerdown',goFS);addEventListener('keydown',e=>{if(document.activeElement!==$('gatePw'))goFS();});addEventListener('click',goFS);
 renderCds();renderAlerts();renderBots();renderMapa();
 (async()=>{
@@ -672,7 +672,7 @@ renderCds();renderAlerts();renderBots();renderMapa();
   if(!(pw&&await unlock(pw,true))){$('gate').classList.add('on');setTimeout(()=>$('gatePw').focus(),300);}
   const go=async()=>{$('gateErr').textContent='';await unlock($('gatePw').value.trim());};
   $('gateBtn').onclick=go;$('gatePw').addEventListener('keydown',e=>{if(e.key==='Enter')go();});
-  setInterval(tick,3*60000);setInterval(showStamp,60000);
+  setInterval(pull,3*60000);setInterval(showStamp,60000);
   /* si no hay internet al arrancar, reintenta con la contraseña guardada */
   setInterval(async()=>{if(!KEY){let p=null;try{p=localStorage.getItem('cc_pw');}catch(e){}if(p)await unlock(p,true);}},30000);
 })();
