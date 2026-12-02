@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Ventas · LHC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Pantalla de TV: se lee a 5 metros. Pocos números, enormes. */
+:root{
+  --bg:#04070c;--panel:rgba(9,15,24,.9);--line:rgba(56,189,248,.16);
+  --tx:#eef5fb;--mu:#8ea3b6;--dim:#4a5d70;
+  --cy:#38e1ff;--green:#2ee59d;--amber:#ffb020;--red:#ff4d5e;
+  --num:'Space Grotesk',Inter,system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:var(--bg);overflow:hidden;cursor:none}
+body{font-family:Inter,system-ui,sans-serif;color:var(--tx);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;
+  background:radial-gradient(60% 50% at 30% 20%,rgba(56,225,255,.08),transparent 70%),
+  linear-gradient(rgba(56,189,248,.03) 1px,transparent 1px) 0 0/60px 60px,
+  linear-gradient(90deg,rgba(56,189,248,.03) 1px,transparent 1px) 0 0/60px 60px}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;padding:24px 32px 18px;display:grid;
+  grid-template-columns:1fr 1fr 1fr;grid-template-rows:60px 410px 250px 1fr;gap:18px;z-index:1}
+.num{font-family:var(--num);font-variant-numeric:tabular-nums}
+.p{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px 28px;position:relative;overflow:hidden;min-width:0;min-height:0;display:flex;flex-direction:column}
+.p::before{content:"";position:absolute;left:-1px;top:-1px;width:18px;height:18px;border:3px solid rgba(56,225,255,.6);border-right:0;border-bottom:0;border-top-left-radius:18px}
+.lbl{font-family:var(--num);font-size:24px;letter-spacing:.14em;text-transform:uppercase;color:#9cc3d8;font-weight:600}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.hd .r{font-size:24px;color:var(--mu);white-space:nowrap}
+.hd .r b{color:var(--tx)}
+header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}
+header .t{font-family:var(--num);font-size:34px;font-weight:600;letter-spacing:.04em}
+header .t span{color:var(--cy)}
+header .c{font-family:var(--num);font-size:44px;font-weight:300}
+header .u{font-size:22px;color:var(--mu)}
+/* ventas de hoy */
+#big{font-family:var(--num);font-size:170px;font-weight:600;line-height:.95;letter-spacing:-6px;margin-top:18px;
+  background:linear-gradient(180deg,#fff,#9eeaff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 60px rgba(56,225,255,.15)}
+#big small{font-size:56px;letter-spacing:0;color:var(--mu);-webkit-text-fill-color:var(--mu);margin-left:10px}
+#vs{font-size:30px;color:var(--mu);margin-top:12px;white-space:nowrap}
+.up{color:var(--green);font-weight:700}.dn{color:var(--red);font-weight:700}
+.kp{display:flex;gap:40px;margin-top:auto;white-space:nowrap}
+.kp div{font-size:24px;color:var(--mu);text-transform:uppercase;letter-spacing:.08em}
+.kp b{display:block;font-family:var(--num);font-size:58px;color:var(--tx);font-weight:600;letter-spacing:0;line-height:1.05}
+/* entregas */
+#ent{display:flex;align-items:center;gap:36px;flex:1}
+#ent .t .v{font-family:var(--num);font-size:84px;font-weight:600;line-height:1}
+#ent .t .v span{color:var(--mu);font-weight:400}
+#ent .t .s{font-size:28px;color:var(--mu);margin-top:10px}
+#ent .t .s b{color:var(--tx)}
+/* vendido hoy */
+#hoyList{margin-top:14px;flex:1;transition:opacity .6s}
+.row{display:grid;grid-template-columns:62px 1fr auto;align-items:baseline;gap:14px;padding:8px 0;border-bottom:1px solid rgba(148,163,184,.09)}
+.row .q{font-family:var(--num);font-size:40px;font-weight:700;color:var(--cy)}
+.row .n{font-size:30px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .n small{display:block;font-size:20px;color:var(--mu)}
+.row .m{font-family:var(--num);font-size:34px;font-weight:600}
+/* gráficos */
+.ch{flex:1;margin-top:8px;min-height:0}
+.ch svg{display:block}
+.leg{display:flex;gap:22px;font-size:22px;color:var(--mu)}
+.leg i{display:inline-block;width:16px;height:16px;border-radius:4px;margin-right:8px;vertical-align:-2px}
+#topP{grid-column:3;grid-row:3/5}
+#topList .row{grid-template-columns:52px 1fr auto;padding:10px 0}
+#topList .row .q{font-size:30px;color:var(--mu)}
+#topList .row .n{font-size:30px}
+#topList .row .m{font-size:38px;color:var(--cy)}
+#d14{grid-column:1/3;grid-row:3}
+#mes{grid-column:1/3;grid-row:4}
+/* contraseña */
+#gate{position:fixed;inset:0;z-index:9;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(4,7,12,.96);color:var(--mu);font-size:22px;cursor:default}
+#gate.on{display:flex}
+#gate input{font:500 26px Inter;padding:14px 18px;border-radius:12px;border:1px solid #2a3a4c;background:#0b131d;color:#fff;width:360px;text-align:center}
+#gate button{font:600 22px Inter;padding:12px 34px;border-radius:12px;border:0;background:var(--cy);color:#02121a;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="stage">
+  <header>
+    <div class="t">LA HORA DE LAS COMPRAS <span>· VENTAS</span></div>
+    <div style="display:flex;gap:34px;align-items:baseline"><div class="u" id="upd"></div><div class="c" id="clock">--:--</div></div>
+  </header>
+  <section class="p">
+    <div class="hd"><div class="lbl">Ventas de hoy</div><div class="r" id="fecha"></div></div>
+    <div id="big" class="num">–</div>
+    <div id="vs"></div>
+    <div class="kp"><div>Pedidos<b id="kPed">–</b></div><div>Promedio/día<b id="kProm">–</b></div><div>Mes<b id="kMes">–</b></div></div>
+  </section>
+  <section class="p">
+    <div class="hd"><div class="lbl">Entregas</div><div class="r">últimos 7 días</div></div>
+    <div id="ent"></div>
+  </section>
+  <section class="p">
+    <div class="hd"><div class="lbl">Vendido hoy</div><div class="r" id="hoyTot"></div></div>
+    <div id="hoyList"></div>
+  </section>
+  <section class="p" id="d14">
+    <div class="hd"><div class="lbl">Últimos 14 días</div><div class="leg"><span><i style="background:#3a5670"></i>Pedidos</span><span><i style="background:var(--cy)"></i>Entregados</span><span><i style="background:var(--amber);height:4px;vertical-align:4px"></i>Facturación</span></div></div>
+    <div class="ch" id="c14"></div>
+  </section>
+  <section class="p" id="mes">
+    <div class="hd"><div class="lbl">Ventas por mes <span style="font-size:18px;color:var(--dim);letter-spacing:.04em;text-transform:none">· total anual en MM</span></div><div class="r" id="mesR"></div></div>
+    <div class="ch" id="cMes"></div>
+  </section>
+  <section class="p" id="topP">
+    <div class="hd"><div class="lbl">Top del mes</div><div class="r">unidades</div></div>
+    <div id="topList" style="margin-top:10px"></div>
+  </section>
+</div>
+<div id="gate"><div style="font-size:30px;color:var(--tx)">Ventas · LHC</div><div>Ingresá la contraseña del panel</div><input id="gatePw" type="password" autocomplete="current-password"><div id="gateErr" style="color:#ff8a96;min-height:24px"></div><button id="gateBtn">Entrar</button></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const TZ='America/Asuncion';
+const S={};let HIST=null;
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);const st=$('stage');st.style.transform=`scale(${s})`;st.style.left=((innerWidth-1920*s)/2)+'px';st.style.top=((innerHeight-1080*s)/2)+'px';}
+addEventListener('resize',()=>{fit();render();});fit();
+function parts(d=new Date()){const o={};new Intl.DateTimeFormat('es-PY',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d).forEach(p=>o[p.type]=p.value);return o;}
+function today(off=0){const p=parts(new Date(Date.now()+off*864e5));return `${p.year}-${p.month}-${p.day}`;}
+const nf=new Intl.NumberFormat('es-PY');
+const int=v=>nf.format(Math.round(+v||0));
+function gsM(n){n=+n||0;if(n>=1e9)return (n/1e9).toFixed(1).replace('.',',')+' MM';if(n>=1e6)return (n/1e6).toFixed(1).replace('.',',')+' M';if(n>=1e3)return Math.round(n/1e3)+' mil';return nf.format(n);}
+function gsBig(n){n=+n||0;if(n>=1e6)return (n/1e6).toFixed(n>=1e8?0:1).replace('.',',');return nf.format(Math.round(n/1e3))+' mil';}
+const MES=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+const DOW=['dom','lun','mar','mié','jue','vie','sáb'];
+function tick(){const p=parts();$('clock').textContent=p.hour+':'+p.minute;
+  const d=new Intl.DateTimeFormat('es-PY',{timeZone:TZ,weekday:'long',day:'numeric',month:'long'}).format(new Date());$('fecha').textContent=d.charAt(0).toUpperCase()+d.slice(1);}
+tick();setInterval(tick,5000);
+function ring(pct,color,size,label){const r=size/2-16,c=2*Math.PI*r,o=c*(1-Math.max(0,Math.min(1,pct)));
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="rgba(148,163,184,.14)" stroke-width="22"/>
+  <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${color}" stroke-width="22" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${o}" transform="rotate(-90 ${size/2} ${size/2})" style="filter:drop-shadow(0 0 10px ${color})"/>
+  <text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-family="Space Grotesk" font-size="${size*.24}" font-weight="700">${label}</text></svg>`;}
+function dias(){const d=S.dias;return d?(Array.isArray(d)?d:d.dias)||[]:[];}
+
+function renderHoy(){
+  const all=dias(),t=today(),hoy=all.find(d=>d.fecha===t)||{};
+  const w=(S.dash&&S.dash.widgets)||{};
+  const monto=hoy.monto_pedidos!=null?+hoy.monto_pedidos:(w.pedidos_dia&&+w.pedidos_dia.monto)||0;
+  const ped=hoy.pedidos!=null?+hoy.pedidos:(w.pedidos_dia&&w.pedidos_dia.value)||0;
+  $('big').innerHTML=(monto>=1e6?gsBig(monto)+'<small>M Gs</small>':gsBig(monto)+'<small>Gs</small>');
+  const prev=all.filter(d=>d.fecha<t);
+  if(prev.length){const avg=prev.reduce((a,d)=>a+ +d.monto_pedidos,0)/prev.length,avgP=prev.reduce((a,d)=>a+ +d.pedidos,0)/prev.length;
+    const diff=monto/avg-1;$('vs').innerHTML=`<span class="${diff>=0?'up':'dn'}">${diff>=0?'▲':'▼'} ${Math.abs(Math.round(diff*100))}%</span> vs promedio diario <b style="color:var(--tx)">${gsM(avg)}</b>`;
+    $('kProm').textContent=avgP.toFixed(0);}
+  $('kPed').textContent=ped;
+  const mesIni=t.slice(0,8)+'01';$('kMes').textContent=gsM(all.filter(d=>d.fecha>=mesIni).reduce((a,d)=>a+ +d.monto_pedidos,0));
+  // entregas
+  const p7=prev.slice(-7),P=p7.reduce((a,d)=>a+ +d.pedidos,0),E=p7.reduce((a,d)=>a+ +d.entregadas,0),A=p7.reduce((a,d)=>a+ +d.anuladas,0);
+  const pct=P?E/P:0,col=pct>=.9?'var(--green)':pct>=.75?'var(--amber)':'var(--red)';
+  const eh=hoy.entregadas!=null?+hoy.entregadas:(w.entregados_dia&&w.entregados_dia.value)||0;
+  const ehM=hoy.monto_entregadas!=null?+hoy.monto_entregadas:(w.entregados_dia&&w.entregados_dia.monto)||0;
+  $('ent').innerHTML=ring(pct,col,290,Math.round(pct*100)+'%')+
+   `<div class="t"><div class="v">${E}<span>/${P}</span></div><div class="s">entregados de lo vendido · meta 90%</div>
+    <div class="s" style="margin-top:22px">Hoy: <b>${eh}</b> entregas${ehM?` · <b>${gsM(ehM)}</b>`:''}</div>${A?`<div class="s">${A} anulados</div>`:''}</div>`;
+}
+let hoyPage=0;
+function renderHoyList(){
+  const L=((S.hoyProd&&S.hoyProd.productos)||[]).map(p=>({n:p.producto,q:+p.cantidad,m:+p.monto})).sort((a,b)=>b.m-a.m);
+  const tot=L.reduce((a,p)=>a+p.m,0),u=L.reduce((a,p)=>a+p.q,0);
+  $('hoyTot').innerHTML=L.length?`${u} u. · <b>${gsM(tot)}</b>`:'';
+  const per=4,pages=Math.max(1,Math.ceil(L.length/per));if(hoyPage>=pages)hoyPage=0;
+  const sl=L.slice(hoyPage*per,hoyPage*per+per);
+  $('hoyList').innerHTML=sl.length?sl.map(p=>`<div class="row"><div class="q">${p.q}</div><div class="n">${p.n}<small>${int(p.m/p.q)} c/u</small></div><div class="m">${int(p.m)}</div></div>`).join('')+(pages>1?`<div style="text-align:right;color:var(--mu);font-size:20px;margin-top:8px">${hoyPage+1}/${pages}</div>`:''):'<div style="font-size:28px;color:var(--mu);margin-top:20px">Todavía sin ventas hoy</div>';
+}
+setInterval(()=>{const L=(S.hoyProd&&S.hoyProd.productos)||[];if(L.length>4){$('hoyList').style.opacity=0;setTimeout(()=>{hoyPage++;renderHoyList();$('hoyList').style.opacity=1;},600);}},9000);
+
+function box(el){const b=el.getBoundingClientRect(),s=Math.min(innerWidth/1920,innerHeight/1080);return {W:Math.round(b.width/s),H:Math.round(b.height/s)};}
+function render14(){
+  const ds=dias().filter(d=>d.fecha>=today(-13));if(!ds.length)return;
+  const el=$('c14'),{W,H}=box(el),pb=34,pt=34,n=ds.length,bw=W/n;
+  const maxP=Math.max(...ds.map(d=>+d.pedidos),1),maxM=Math.max(...ds.map(d=>+d.monto_pedidos),1);
+  const y=v=>pt+(H-pb-pt)*(1-v/maxP),ym=v=>pt+(H-pb-pt)*(1-v/maxM);const t=today();
+  let s=`<svg width="${W}" height="${H}">`,pts=[];
+  ds.forEach((d,i)=>{const x=i*bw,w=bw*.34,P=+d.pedidos,E=+d.entregadas,hoy=d.fecha===t;
+    s+=`<rect x="${x+bw*.14}" y="${y(P)}" width="${w}" height="${H-pb-y(P)}" rx="4" fill="${hoy?'#4b7394':'#2d4359'}"/>`;
+    s+=`<rect x="${x+bw*.14+w+4}" y="${y(E)}" width="${w}" height="${H-pb-y(E)}" rx="4" fill="var(--cy)" opacity=".85"/>`;
+    s+=`<text x="${x+bw*.14+w/2}" y="${y(P)-8}" text-anchor="middle" fill="#c9d6e2" font-family="Space Grotesk" font-size="22" font-weight="600">${P}</text>`;
+    const dd=new Date(d.fecha+'T12:00:00');
+    s+=`<text x="${x+bw/2}" y="${H-6}" text-anchor="middle" fill="${hoy?'#fff':'#8ea3b6'}" font-family="Space Grotesk" font-size="22" font-weight="${hoy?700:400}">${hoy?'hoy':DOW[dd.getDay()]+' '+dd.getDate()}</text>`;
+    pts.push([x+bw/2,ym(+d.monto_pedidos)]);});
+  s+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--amber)" stroke-width="4" stroke-linejoin="round"/>`;
+  pts.forEach(p=>s+=`<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="var(--amber)"/>`);
+  el.innerHTML=s+'</svg>';
+}
+function meses(){
+  const M=new Map();(HIST&&HIST.m||[]).forEach(r=>M.set(r[0],{ym:r[0],p:r[1],m:r[2]}));
+  const sm=S.meses;if(sm&&sm.meses){const yr=sm.anho||+today().slice(0,4);sm.meses.forEach(r=>{const k=`${yr}-${String(r.mes).padStart(2,'0')}`;M.set(k,{ym:k,p:+r.pedidos,m:+r.monto_pedidos});});}
+  const t=today(),k=t.slice(0,7),cur=dias().filter(d=>d.fecha>=k+'-01');
+  if(cur.length)M.set(k,{ym:k,p:cur.reduce((a,d)=>a+ +d.pedidos,0),m:cur.reduce((a,d)=>a+ +d.monto_pedidos,0)});
+  return [...M.values()].sort((a,b)=>a.ym<b.ym?-1:1);
+}
+function renderMes(){
+  const L=meses();if(!L.length)return;
+  const el=$('cMes'),{W,H}=box(el),pb=34,pt=40,n=L.length,bw=W/n,max=Math.max(...L.map(r=>r.m),1),k=today().slice(0,7);
+  const y=v=>pt+(H-pb-pt)*(1-v/max);
+  let s=`<svg width="${W}" height="${H}">`;
+  // bandas por año
+  const years=[...new Set(L.map(r=>r.ym.slice(0,4)))];
+  years.forEach((yr,yi)=>{const idx=L.map((r,i)=>r.ym.startsWith(yr)?i:-1).filter(i=>i>=0),a=idx[0],b=idx[idx.length-1];
+    const x0=a*bw,x1=(b+1)*bw,tot=idx.reduce((s2,i)=>s2+L[i].m,0);
+    if(yi%2===0)s+=`<rect x="${x0}" y="0" width="${x1-x0}" height="${H-pb+4}" fill="rgba(56,189,248,.045)"/>`;
+    const cx=Math.min(W-28,Math.max(28,(x0+x1)/2));s+=`<text x="${cx}" y="${H-6}" text-anchor="middle" fill="${yr===k.slice(0,4)?'#fff':'#8ea3b6'}" font-family="Space Grotesk" font-size="22" font-weight="600">${idx.length>=9?yr:''}</text>`;
+    if(idx.length>=9)s+=`<text x="${cx}" y="22" text-anchor="middle" fill="#9cc3d8" font-family="Space Grotesk" font-size="19">${(tot/1e9).toFixed(1).replace('.',',')}</text>`;});
+  L.forEach((r,i)=>{const cur=r.ym===k,hi=r.ym.slice(0,4)===k.slice(0,4);
+    s+=`<rect x="${i*bw+bw*.15}" y="${y(r.m)}" width="${Math.max(2,bw*.7)}" height="${H-pb-y(r.m)}" rx="${bw>8?2:0}" fill="${cur?'var(--amber)':hi?'var(--cy)':'#3b6c8c'}" ${cur?'style="filter:drop-shadow(0 0 8px var(--amber))"':''}/>`;});
+  el.innerHTML=s+'</svg>';
+  // resumen: este mes vs mismo mes del año pasado y vs mes anterior
+  const c=L.find(r=>r.ym===k),[yy,mm]=k.split('-').map(Number);
+  const prevM=L.find(r=>r.ym===`${mm===1?yy-1:yy}-${String(mm===1?12:mm-1).padStart(2,'0')}`),ly=L.find(r=>r.ym===`${yy-1}-${String(mm).padStart(2,'0')}`);
+  const d=+today().slice(8),dim=new Date(yy,mm,0).getDate();
+  let txt=c?`${MES[mm-1]}: <b>${gsM(c.m)}</b>`:'';
+  if(c&&ly){const proj=c.m/d*dim,df=proj/ly.m-1;txt+=` · ritmo <span class="${df>=0?'up':'dn'}">${df>=0?'▲':'▼'}${Math.abs(Math.round(df*100))}%</span> vs ${yy-1}`;}
+  $('mesR').innerHTML=txt;
+}
+function renderTop(){
+  const L=((S.top&&S.top.productos)||[]).map(p=>({n:p.producto,q:+p.cantidad,m:+p.monto})).sort((a,b)=>b.q-a.q||b.m-a.m).slice(0,5);
+  $('topList').innerHTML=L.map((p,i)=>`<div class="row"><div class="q">${i+1}</div><div class="n">${p.n}<small>${gsM(p.m)}</small></div><div class="m">${p.q}</div></div>`).join('')||'<div style="font-size:28px;color:var(--mu)">Sin ventas este mes</div>';
+}
+function render(){[renderHoy,renderHoyList,render14,renderMes,renderTop].forEach(f=>{try{f();}catch(e){console.error(e);}});}
+
+/* ---------- datos cifrados ---------- */
+const SALT='92a1455356041e29';let KEY=null,lastTs=0;
+try{const m=location.hash.match(/k=([^&]+)/);if(m){localStorage.setItem('cc_pw',decodeURIComponent(m[1]));history.replaceState(null,'',location.pathname);}}catch(e){}
+function hex2b(h){return new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));}
+async function mkKey(pw){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+  const bits=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:hex2b(SALT),iterations:100000},base,384));
+  return {k:await crypto.subtle.importKey('raw',bits.slice(0,32),'AES-CBC',false,['decrypt']),iv:bits.slice(32,48)};}
+async function dec(txt,K){const raw=Uint8Array.from(atob(txt.trim()),c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-CBC',iv:K.iv},K.k,raw)));}
+async function grab(f){for(const u of [f,'https://raw.githubusercontent.com/zenexparaguay/t-pnl7h2kq9x4mzw8r3vte5yb6/main/'+f]){try{const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(r.ok){const t=await r.text();if(t.length>40)return t;}}catch(e){}}return null;}
+const fmtH=d=>new Intl.DateTimeFormat('es-PY',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d);
+function stamp(){if(lastTs){const min=(Date.now()-lastTs)/6e4;$('upd').innerHTML=(min>75?'<span style="color:var(--amber)">⚠ </span>':'')+'Actualizado '+fmtH(new Date(lastTs));}}
+function apply(s){if(!s||!s.S||(s.ts&&s.ts<lastTs))return;lastTs=s.ts||Date.now();Object.assign(S,s.S);render();stamp();}
+async function pull(){if(!KEY)return;const t=await grab('data.txt');if(t)try{apply(await dec(t,KEY));}catch(e){}}
+async function unlock(pw,silent){
+  try{const K=await mkKey(pw),t=await grab('data.txt');if(!t)throw 0;const s=await dec(t,K);KEY=K;try{localStorage.setItem('cc_pw',pw);}catch(e){}
+    $('gate').classList.remove('on');const h=await grab('hist.txt');if(h)try{HIST=await dec(h,K);}catch(e){}apply(s);render();goFS();return true;}
+  catch(e){if(!silent)$('gateErr').textContent='Contraseña incorrecta';return false;}}
+function goFS(){try{if(KEY&&!document.fullscreenElement&&document.documentElement.requestFullscreen){const r=document.documentElement.requestFullscreen({navigationUI:'hide'});if(r&&r.catch)r.catch(()=>{});}}catch(e){}}
+addEventListener('pointerdown',goFS);addEventListener('click',goFS);setTimeout(goFS,8000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull();});
+(async()=>{
+  let pw=null;try{pw=localStorage.getItem('cc_pw');}catch(e){}
+  if(!(pw&&await unlock(pw,true))){$('gate').classList.add('on');setTimeout(()=>$('gatePw').focus(),300);}
+  const go=async()=>{$('gateErr').textContent='';await unlock($('gatePw').value.trim());};
+  $('gateBtn').onclick=go;$('gatePw').addEventListener('keydown',e=>{if(e.key==='Enter')go();});
+  setInterval(pull,3*60000);setInterval(stamp,60000);
+  setInterval(async()=>{if(!KEY){let p=null;try{p=localStorage.getItem('cc_pw');}catch(e){}if(p)await unlock(p,true);}},30000);
+  let d0=today();setInterval(()=>{const d=today();if(d!==d0){d0=d;render();}},60000);
+})();
+setInterval(()=>{const p=parts();if(p.hour==='04'&&p.minute==='00')location.reload();},60000);
+})();
+</script>
+</body>
+</html>
