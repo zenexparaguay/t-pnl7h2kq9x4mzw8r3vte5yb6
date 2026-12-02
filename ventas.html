@@ -187,7 +187,7 @@ function render14(){
 }
 function meses(){
   const M=new Map();(HIST&&HIST.m||[]).forEach(r=>M.set(r[0],{ym:r[0],p:r[1],m:r[2]}));
-  const sm=S.meses;if(sm&&sm.meses){const yr=sm.anho||+today().slice(0,4);sm.meses.forEach(r=>{const k=`${yr}-${String(r.mes).padStart(2,'0')}`;M.set(k,{ym:k,p:+r.pedidos,m:+r.monto_pedidos});});}
+  [S.mesesAnt,S.meses].forEach(sm=>{if(sm&&sm.meses){const yr=sm.anho||+today().slice(0,4);sm.meses.forEach(r=>{const k=`${yr}-${String(r.mes).padStart(2,'0')}`;M.set(k,{ym:k,p:+r.pedidos,m:+r.monto_pedidos});});}});
   const t=today(),k=t.slice(0,7),cur=dias().filter(d=>d.fecha>=k+'-01');
   if(cur.length)M.set(k,{ym:k,p:cur.reduce((a,d)=>a+ +d.pedidos,0),m:cur.reduce((a,d)=>a+ +d.monto_pedidos,0)});
   return [...M.values()].sort((a,b)=>a.ym<b.ym?-1:1);
