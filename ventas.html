@@ -102,7 +102,7 @@ header .u{font-size:22px;color:var(--mu)}
     <div class="ch" id="c14"></div>
   </section>
   <section class="p" id="mes">
-    <div class="hd"><div class="lbl">Ventas por mes <span style="font-size:18px;color:var(--dim);letter-spacing:.04em;text-transform:none">· total anual en MM</span></div><div class="r" id="mesR"></div></div>
+    <div class="hd"><div class="lbl">Ventas por mes <span style="font-size:18px;color:var(--dim);letter-spacing:.04em;text-transform:none">· últimos 12 meses, en millones de Gs</span></div><div class="r" id="mesR"></div></div>
     <div class="ch" id="cMes"></div>
   </section>
   <section class="p" id="topP">
@@ -154,7 +154,7 @@ function renderHoy(){
   const ehM=hoy.monto_entregadas!=null?+hoy.monto_entregadas:(w.entregados_dia&&w.entregados_dia.monto)||0;
   $('ent').innerHTML=ring(pct,col,290,Math.round(pct*100)+'%')+
    `<div class="t"><div class="v">${E}<span>/${P}</span></div><div class="s">entregados de lo vendido · meta 90%</div>
-    <div class="s" style="margin-top:22px">Hoy: <b>${eh}</b> entregas${ehM?` · <b>${gsM(ehM)}</b>`:''}</div>${A?`<div class="s">${A} anulados</div>`:''}</div>`;
+    <div class="s" style="margin-top:22px;white-space:nowrap">Hoy: <b>${eh}</b> entregas${ehM?` · <b>${gsM(ehM)}</b>`:''}</div>${A?`<div class="s">${A} anulados</div>`:''}</div>`;
 }
 let hoyPage=0;
 function renderHoyList(){
@@ -193,23 +193,20 @@ function meses(){
   return [...M.values()].sort((a,b)=>a.ym<b.ym?-1:1);
 }
 function renderMes(){
-  const L=meses();if(!L.length)return;
-  const el=$('cMes'),{W,H}=box(el),pb=34,pt=40,n=L.length,bw=W/n,max=Math.max(...L.map(r=>r.m),1),k=today().slice(0,7);
+  const ALL=meses();if(!ALL.length)return;
+  const k=today().slice(0,7),L=ALL.filter(r=>r.ym<=k).slice(-12);
+  const el=$('cMes'),{W,H}=box(el),pb=34,pt=36,n=L.length,bw=W/n,max=Math.max(...L.map(r=>r.m),1);
   const y=v=>pt+(H-pb-pt)*(1-v/max);
   let s=`<svg width="${W}" height="${H}">`;
-  // bandas por año
-  const years=[...new Set(L.map(r=>r.ym.slice(0,4)))];
-  years.forEach((yr,yi)=>{const idx=L.map((r,i)=>r.ym.startsWith(yr)?i:-1).filter(i=>i>=0),a=idx[0],b=idx[idx.length-1];
-    const x0=a*bw,x1=(b+1)*bw,tot=idx.reduce((s2,i)=>s2+L[i].m,0);
-    if(yi%2===0)s+=`<rect x="${x0}" y="0" width="${x1-x0}" height="${H-pb+4}" fill="rgba(56,189,248,.045)"/>`;
-    const cx=Math.min(W-28,Math.max(28,(x0+x1)/2));s+=`<text x="${cx}" y="${H-6}" text-anchor="middle" fill="${yr===k.slice(0,4)?'#fff':'#8ea3b6'}" font-family="Space Grotesk" font-size="22" font-weight="600">${idx.length>=9?yr:''}</text>`;
-    if(idx.length>=9)s+=`<text x="${cx}" y="22" text-anchor="middle" fill="#9cc3d8" font-family="Space Grotesk" font-size="19">${(tot/1e9).toFixed(1).replace('.',',')}</text>`;});
-  L.forEach((r,i)=>{const cur=r.ym===k,hi=r.ym.slice(0,4)===k.slice(0,4);
-    s+=`<rect x="${i*bw+bw*.15}" y="${y(r.m)}" width="${Math.max(2,bw*.7)}" height="${H-pb-y(r.m)}" rx="${bw>8?2:0}" fill="${cur?'var(--amber)':hi?'var(--cy)':'#3b6c8c'}" ${cur?'style="filter:drop-shadow(0 0 8px var(--amber))"':''}/>`;});
+  L.forEach((r,i)=>{const cur=r.ym===k,x=i*bw,[yy,mm]=r.ym.split('-').map(Number),bwid=bw*.62;
+    s+=`<rect x="${x+(bw-bwid)/2}" y="${y(r.m)}" width="${bwid}" height="${H-pb-y(r.m)}" rx="5" fill="${cur?'var(--amber)':'var(--cy)'}" opacity="${cur?1:.85}" ${cur?'style="filter:drop-shadow(0 0 8px var(--amber))"':''}/>`;
+    s+=`<text x="${x+bw/2}" y="${y(r.m)-9}" text-anchor="middle" fill="#fff" font-family="Space Grotesk" font-size="24" font-weight="600">${(r.m/1e6).toFixed(0)}</text>`;
+    s+=`<text x="${x+bw/2}" y="${H-6}" text-anchor="middle" fill="${cur?'#fff':'#8ea3b6'}" font-family="Space Grotesk" font-size="22" font-weight="${cur?700:400}">${MES[mm-1]}${mm===1||i===0?" '"+String(yy).slice(2):''}</text>`;});
   el.innerHTML=s+'</svg>';
+  const L2=ALL;
   // resumen: este mes vs mismo mes del año pasado y vs mes anterior
-  const c=L.find(r=>r.ym===k),[yy,mm]=k.split('-').map(Number);
-  const prevM=L.find(r=>r.ym===`${mm===1?yy-1:yy}-${String(mm===1?12:mm-1).padStart(2,'0')}`),ly=L.find(r=>r.ym===`${yy-1}-${String(mm).padStart(2,'0')}`);
+  const c=ALL.find(r=>r.ym===k),[yy,mm]=k.split('-').map(Number);
+  const prevM=ALL.find(r=>r.ym===`${mm===1?yy-1:yy}-${String(mm===1?12:mm-1).padStart(2,'0')}`),ly=ALL.find(r=>r.ym===`${yy-1}-${String(mm).padStart(2,'0')}`);
   const d=+today().slice(8),dim=new Date(yy,mm,0).getDate();
   let txt=c?`${MES[mm-1]}: <b>${gsM(c.m)}</b>`:'';
   if(c&&ly){const proj=c.m/d*dim,df=proj/ly.m-1;txt+=` · ritmo <span class="${df>=0?'up':'dn'}">${df>=0?'▲':'▼'}${Math.abs(Math.round(df*100))}%</span> vs ${yy-1}`;}
