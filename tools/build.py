@@ -13,6 +13,16 @@ for f in sorted(glob.glob(os.path.join(d, '*.json'))):
         S[k] = json.load(open(f))
     except Exception as e:
         print('salteo', k, e)
+# lo que no se pudo traer esta vez se conserva de la copia anterior
+try:
+    old = subprocess.run(['openssl', 'enc', '-d', '-aes-256-cbc', '-pbkdf2', '-iter', '100000', '-md', 'sha256',
+                          '-S', SALT, '-pass', 'env:CC_PW', '-base64', '-A'], input=open(out, 'rb').read().strip(),
+                         capture_output=True, check=True).stdout
+    for k, v in json.loads(old)['S'].items():
+        if k not in S and not k.startswith('rec'):
+            S[k] = v
+except Exception as e:
+    print('sin copia anterior', e)
 # limpiar datos que el panel no usa
 for k in ('pPend', 'pReg', 'pCam', 'pEnt'):
     for p in (S.get(k) or {}).get('pedidos', []):
