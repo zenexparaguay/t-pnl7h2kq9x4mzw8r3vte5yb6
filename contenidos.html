@@ -127,7 +127,7 @@ function render(){
   const H=C.hoy||{},M=C.marcas||[];
   let tot=0,ok=0;
   const cards=M.map(m=>{const x=H[m.k]||{plan:[],n:0,ok:0,hist:0,metaH:0,extra:0};const t=x.n+x.metaH,o=x.ok+Math.min(x.hist,x.metaH);tot+=t;ok+=o;return {m,x,t,o};});
-  cards.sort((a,b)=>(b.x.n>0)-(a.x.n>0)||(b.t>0)-(a.t>0)||(b.x.extra+b.x.hist>0)-(a.x.extra+a.x.hist>0));
+  const ORD=['lhc','sk','pf','na','mg','zx','bit','amar','pq','tv'];cards.sort((a,b)=>(ORD.indexOf(a.m.k)+99)%109-(ORD.indexOf(b.m.k)+99)%109);
   $('grid').innerHTML=cards.map(({m,x,t,o})=>{
     const act=t>0||x.extra>0||x.hist>0,full=t>0&&o>=t;
     const items=(x.plan||[]).map(i=>`<div class="it ${i.ok?'ok':''}"><div class="bx">✓</div><div><div class="tx">${esc(i.t)}</div><div class="mt">${esc(i.f)}${i.p?' · '+esc(i.p):''}${i.ok?(i.h?' · '+esc(i.h):i.via==='mano'?' · marcado':''):''}</div></div></div>`).join('');

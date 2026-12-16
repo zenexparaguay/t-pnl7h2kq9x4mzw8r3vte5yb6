@@ -26,14 +26,14 @@ ISO = [d.isoformat() for d in dias]
 # Todas las cuentas que se trabajan. nas = cómo se llama la cuenta en el NAS (si está conectada).
 MARCAS = [
     ('lhc', 'La Hora', '#0097cb', r'hora de las compras|lahoradelascompras'),
-    ('zx', 'Zenex', '#a3f833', r'zenex'),
     ('sk', 'Sankom', '#ff4d8d', r'sankom'),
     ('pf', 'Power Fit', '#ff8a1f', r'power ?fit'),
-    ('amar', 'amar', '#e8b4c8', r'^amar|amar\.py'),
-    ('bit', 'Bitácora', '#ff6a13', r'bit[aá]cora'),
     ('na', 'New Age', '#b388ff', r'new ?age'),
-    ('pq', 'Plaquia', '#2ee6c5', r'plaquia'),
     ('mg', 'MultiGym', '#ff4b4b', r'multi ?gym'),
+    ('zx', 'Zenex', '#a3f833', r'zenex'),
+    ('bit', 'Bitácora', '#ff6a13', r'bit[aá]cora'),
+    ('amar', 'amar', '#e8b4c8', r'^amar|amar\.py'),
+    ('pq', 'Plaquia', '#2ee6c5', r'plaquia'),
     ('tv', 'Trust Vault', '#ffd23f', r'trust ?vault'),
 ]
 # Cuentas conectadas al NAS hoy (las demás se marcan a mano en el Tablero)
