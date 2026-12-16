@@ -44,7 +44,7 @@ header{grid-column:1/-1;display:flex;align-items:center;gap:30px}
 .mh .nm{font:700 25px/1.1 var(--display);flex:1;min-width:0}
 .mh .nm small{display:block;font:700 15px var(--body);color:var(--muted);letter-spacing:.06em;margin-top:4px;text-transform:uppercase}
 .ring{width:62px;height:62px;flex:none}
-.items{margin-top:16px;display:flex;flex-direction:column;gap:12px;flex:1;min-height:0}
+.items{margin-top:14px;display:flex;flex-direction:column;gap:10px;flex:1;min-height:0;overflow:hidden}
 .it{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
 .bx{width:34px;height:34px;border-radius:11px;border:2.5px solid #3a4b5c;display:grid;place-items:center;font:800 20px var(--display);color:transparent;margin-top:2px;transition:all .5s}
 .it.ok .bx{background:var(--bc);border-color:var(--bc);color:#06121a;box-shadow:0 0 16px color-mix(in srgb,var(--bc) 70%,transparent)}
@@ -52,7 +52,18 @@ header{grid-column:1/-1;display:flex;align-items:center;gap:30px}
 .it.ok .tx{color:var(--muted)}
 .it .mt{font:600 15px var(--body);color:var(--dim);margin-top:4px;text-transform:uppercase;letter-spacing:.05em}
 .it.ok .mt{color:var(--ok)}
-.extra{font:700 17px var(--body);color:var(--acc);margin-top:2px}
+.idea{display:flex;flex-direction:column;gap:7px}
+.idea .tt{font:800 20px/1.2 var(--body);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.idea .pl{font:700 13px var(--body);color:var(--dim);text-transform:uppercase;letter-spacing:.06em;margin-top:-3px}
+.ln{display:flex;align-items:center;gap:10px;font:700 18px var(--body);white-space:nowrap;color:var(--fg)}
+.ln .cb{width:24px;height:24px;border-radius:7px;border:2.5px solid #3a4b5c;display:grid;place-items:center;font:800 14px var(--display);color:transparent;flex:none;transition:all .5s}
+.ln.ok .cb{background:var(--bc);border-color:var(--bc);color:#06121a;box-shadow:0 0 12px color-mix(in srgb,var(--bc) 70%,transparent)}
+.ln.ok{color:var(--muted)}
+.ln .rd{font:800 12px var(--body);letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:6px;color:#fff;flex:none}
+.ln>span:not(.rd):not(.hr){overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ln .hr{flex:none;margin-left:auto;font:700 15px var(--body);color:var(--ok)}
+.ln .nv{margin-left:auto;font:700 12px var(--body);color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+.sep{height:1px;background:var(--line);margin:2px 0}
 .vacio{font:600 20px var(--body);color:var(--dim);margin-top:6px}
 .hist{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px;font:700 18px var(--display);color:var(--muted)}
 .hist .dots{display:flex;gap:7px;margin-left:auto}
@@ -100,7 +111,7 @@ aside{display:flex;flex-direction:column;gap:16px;min-height:0}
     <section class="pn"><h3>Hoy</h3><div id="big"></div></section>
     <section class="pn"><h3>Esta semana</h3><div class="wk" id="wk"></div></section>
     <section class="pn" style="flex:1;display:flex;flex-direction:column"><h3>Mañana sale</h3><div id="man"></div>
-      <div class="leg" id="leg">✓ se marca solo cuando el NAS ve la publicación (La Hora, Sankom, Power Fit, Plaquia). Las demás cuentas se marcan con «Publiqué en redes» en el Tablero de Contenidos.</div></section>
+      <div class="leg" id="leg">Cada red se tilda sola cuando el NAS ve la publicación: Meta (Facebook + Instagram) de La Hora, Sankom, Power Fit y Plaquia; TikTok y YouTube de La Hora. Lo demás se tilda con «Publiqué en redes» en el Tablero.</div></section>
   </aside>
 </div>
 <div id="gate"><div style="font:700 30px var(--display);color:var(--fg)">Contenidos · Hoy</div><div>Ingresá la contraseña del panel</div><input id="gatePw" type="password" autocomplete="current-password"><div id="gateErr" style="color:#ff8a96;min-height:24px"></div><button id="gateBtn">Entrar</button></div>
@@ -126,21 +137,24 @@ function render(){
   if(!C)return;
   const H=C.hoy||{},M=C.marcas||[];
   let tot=0,ok=0;
-  const cards=M.map(m=>{const x=H[m.k]||{plan:[],n:0,ok:0,hist:0,metaH:0,extra:0};const t=x.n+x.metaH,o=x.ok+Math.min(x.hist,x.metaH);tot+=t;ok+=o;return {m,x,t,o};});
+  const cards=M.map(m=>{const x=H[m.k]||{plan:[],n:0,ok:0,hist:0,metaH:0,extra:0};const t=x.n,o=x.ok;tot+=t;ok+=o;return {m,x,t,o};});
   const ORD=['lhc','sk','pf','na','mg','zx','bit','amar','pq','tv'];cards.sort((a,b)=>(ORD.indexOf(a.m.k)+99)%109-(ORD.indexOf(b.m.k)+99)%109);
   $('grid').innerHTML=cards.map(({m,x,t,o})=>{
-    const act=t>0||x.extra>0||x.hist>0,full=t>0&&o>=t;
-    const items=(x.plan||[]).map(i=>`<div class="it ${i.ok?'ok':''}"><div class="bx">✓</div><div><div class="tx">${esc(i.t)}</div><div class="mt">${esc(i.f)}${i.p?' · '+esc(i.p):''}${i.ok?(i.h?' · '+esc(i.h):i.via==='mano'?' · marcado':''):''}</div></div></div>`).join('');
-    const ex=x.extra?`<div class="extra">+${x.extra} publicado${x.extra>1?'s':''} fuera del plan${x.extraH&&x.extraH.length?' · '+x.extraH.map(esc).join(', '):''}</div>`:'';
-    const vac=!(x.plan||[]).length?`<div class="vacio">${x.extra?'':'Sin posteo programado'}</div>`:'';
-    let hs='';
-    if(x.metaH){let d='';for(let k=0;k<Math.max(x.metaH,x.hist);k++)d+=`<i class="${k<x.hist?'on':''}"></i>`;hs=`<div class="hist">Historias<div class="dots">${d}</div></div>`;}
-    else if(x.hist)hs=`<div class="hist">Historias<b>${x.hist}</b></div>`;
-    else if(!x.nas&&act)hs=`<div class="hist"><span class="tag">sin conexión al NAS</span></div>`;
+    const act=t>0||(x.extra||[]).length>0||(x.hist||[]).length>0,full=t>0&&o>=t;
+    const RC={Meta:'#0866ff',TikTok:'#111',YouTube:'#ff0033',LinkedIn:'#0a66c2'};
+    const ln=(ok,r,f,h,v,nota)=>`<div class="ln ${ok?'ok':''}"><div class="cb">✓</div><span class="rd" style="background:${RC[r]||'#333'};${r==='TikTok'?'box-shadow:inset 0 0 0 1.5px #25f4ee':''}">${esc(r)}</span><span>${esc(f)}</span>${ok&&h?`<span class="hr">${esc(h)}</span>`:nota?`<span class="nv">${esc(nota)}</span>`:''}</div>`;
+    const blocks=[];
+    (x.plan||[]).forEach(i=>blocks.push(`<div class="idea"><div class="tt">${esc(i.t)}</div><div class="pl">${esc(i.p||'')}</div>${i.lines.map(l=>ln(l.ok,l.r,l.f,l.h,l.v,'')).join('')}</div>`));
+    const hs=x.hist||[];let hl='';
+    for(let k=0;k<Math.max(x.metaH,hs.length);k++)hl+=ln(k<hs.length,'Meta','Historia'+(Math.max(x.metaH,hs.length)>1?' '+(k+1):''),hs[k],true,'');
+    if(hl)blocks.push(`<div class="idea">${hl}</div>`);
+    const ex=(x.extra||[]);if(ex.length)blocks.push(`<div class="idea"><div class="pl" style="color:var(--acc)">Fuera del plan</div>${ex.map(e=>ln(true,e.r,e.f,e.h,true,'')).join('')}</div>`);
+    const items=blocks.join('<div class="sep"></div>')||'<div class="vacio">Sin pendientes hoy</div>';
+    const hsx='';
     const pct=t?o/t:0;
     return `<div class="mc ${full?'full':''} ${act?'':'off'}" style="--bc:${m.c}">
       <div class="mh"><div class="nm">${esc(m.n)}<small>${t?o+' de '+t+' listos':act?'publicó hoy':'descansa'}</small></div>${t?ring(pct,full?'#5ee6a0':m.c,62,7,full?'✓':Math.round(pct*100)+'%',full?24:17):''}</div>
-      <div class="items">${items}${vac}${ex}</div>${hs}</div>`;}).join('');
+      <div class="items">${items}</div>${!x.nas&&act?`<div class="hist"><span class="tag">${m.k==='amar'?'Sin conexión al NAS':'Se tilda a mano'}</span></div>`:''}</div>`;}).join('');
   const pct=tot?ok/tot:0;
   $('pbN').innerHTML=`<b>${ok}</b> de ${tot} listos`;$('pbI').style.width=Math.round(pct*100)+'%';
   const pend=tot-ok,col=pct>=1?'#5ee6a0':pct>=.5?'#4fc3f7':'#ffc65c';
