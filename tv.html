@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Pantalla · LHC</title>
+<style>
+/* Rota entre los paneles cada 30 segundos con un fundido. Cada panel vive en su propio marco y se actualiza solo. */
+html,body{margin:0;width:100%;height:100%;background:#05080c;overflow:hidden;cursor:none}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity 1.2s ease;background:#05080c}
+iframe.on{opacity:1}
+#dots{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:8px;z-index:5}
+#dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.18);transition:all .6s}
+#dots i.on{width:26px;border-radius:5px;background:rgba(79,195,247,.8)}
+</style>
+</head>
+<body>
+<div id="dots"></div>
+<script>
+(()=>{
+try{const m=location.hash.match(/k=([^&]+)/);if(m){localStorage.setItem('cc_pw',decodeURIComponent(m[1]));history.replaceState(null,'',location.pathname);}}catch(e){}
+const PAGES=['ventas.html','contenidos.html'],SEG=30;
+const F=PAGES.map((p,k)=>{const f=document.createElement('iframe');f.src=p;f.setAttribute('scrolling','no');if(!k)f.className='on';document.body.appendChild(f);return f;});
+const dots=document.getElementById('dots');dots.innerHTML=PAGES.map((_,k)=>`<i class="${k?'':'on'}"></i>`).join('');
+let cur=0;
+setInterval(()=>{const nx=(cur+1)%F.length;F[nx].classList.add('on');F[cur].classList.remove('on');dots.children[cur].classList.remove('on');dots.children[nx].classList.add('on');cur=nx;},SEG*1000);
+function goFS(){try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen){const r=document.documentElement.requestFullscreen({navigationUI:'hide'});if(r&&r.catch)r.catch(()=>{});}}catch(e){}}
+addEventListener('pointerdown',goFS);addEventListener('click',goFS);addEventListener('keydown',goFS);setTimeout(goFS,8000);setTimeout(goFS,30000);
+// recarga diaria para tomar cambios de diseño
+setInterval(()=>{const p=new Intl.DateTimeFormat('es-PY',{timeZone:'America/Asuncion',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());if(p==='04:00')location.reload();},60000);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Contenidos · Hoy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Pantalla de contenidos: el checklist del día de todas las marcas, para mirar de lejos.
+   Mismo lenguaje que el Tablero de Contenidos: grafito frío, cada marca pone su color. */
+:root{
+  --bg:#070a0e;--card:#111922;--card2:#16212c;--line:#22303e;
+  --fg:#eef1f4;--muted:#93a4b5;--dim:#55677a;--acc:#4fc3f7;--ok:#5ee6a0;--warn:#ffc65c;
+  --display:'Poppins',system-ui,sans-serif;--body:'Nunito',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:var(--bg);overflow:hidden;cursor:none}
+body{font-family:var(--body);color:var(--fg);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;
+  background:radial-gradient(50% 45% at 15% 0%,rgba(79,195,247,.10),transparent 70%),radial-gradient(40% 40% at 100% 100%,rgba(163,248,51,.05),transparent 70%)}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;padding:26px 32px 22px;display:grid;
+  grid-template-columns:1fr 470px;grid-template-rows:86px 1fr;gap:20px}
+header{grid-column:1/-1;display:flex;align-items:center;gap:30px}
+.ttl small{display:block;font:800 16px var(--display);letter-spacing:.24em;color:var(--acc);text-transform:uppercase}
+.ttl h1{font:800 44px/1 var(--display);letter-spacing:-.01em;margin-top:6px}
+.ttl h1 span{color:var(--muted);font-weight:500}
+.pbar{flex:1;margin:0 10px}
+.pbar .lb{display:flex;justify-content:space-between;font:600 22px var(--display);color:var(--muted);margin-bottom:10px}
+.pbar .lb b{color:var(--fg)}
+.pbar .tr{height:16px;border-radius:99px;background:#1a2530;overflow:hidden;position:relative}
+.pbar .tr i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:linear-gradient(90deg,#0097cb,#4fc3f7 60%,#a3f833);box-shadow:0 0 18px rgba(79,195,247,.55);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.clk{text-align:right}
+.clk b{display:block;font:300 52px/1 var(--display);font-variant-numeric:tabular-nums}
+.clk small{font-size:18px;color:var(--muted)}
+/* tarjetas de marca */
+#grid{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:1fr 1fr;gap:16px;min-height:0}
+.mc{--bc:#4fc3f7;position:relative;background:linear-gradient(180deg,color-mix(in srgb,var(--bc) 9%,var(--card)),var(--card) 40%);border:1px solid var(--line);border-radius:22px;padding:20px 20px 16px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.mc::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--bc);box-shadow:0 0 22px var(--bc)}
+.mc.full{border-color:color-mix(in srgb,var(--bc) 55%,var(--line))}
+.mc.off{opacity:.42}
+.mh{display:flex;align-items:center;gap:12px}
+.mh .nm{font:700 25px/1.1 var(--display);flex:1;min-width:0}
+.mh .nm small{display:block;font:700 15px var(--body);color:var(--muted);letter-spacing:.06em;margin-top:4px;text-transform:uppercase}
+.ring{width:62px;height:62px;flex:none}
+.items{margin-top:16px;display:flex;flex-direction:column;gap:12px;flex:1;min-height:0}
+.it{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+.bx{width:34px;height:34px;border-radius:11px;border:2.5px solid #3a4b5c;display:grid;place-items:center;font:800 20px var(--display);color:transparent;margin-top:2px;transition:all .5s}
+.it.ok .bx{background:var(--bc);border-color:var(--bc);color:#06121a;box-shadow:0 0 16px color-mix(in srgb,var(--bc) 70%,transparent)}
+.it .tx{font:700 21px/1.22 var(--body);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.it.ok .tx{color:var(--muted)}
+.it .mt{font:600 15px var(--body);color:var(--dim);margin-top:4px;text-transform:uppercase;letter-spacing:.05em}
+.it.ok .mt{color:var(--ok)}
+.extra{font:700 17px var(--body);color:var(--acc);margin-top:2px}
+.vacio{font:600 20px var(--body);color:var(--dim);margin-top:6px}
+.hist{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px;font:700 18px var(--display);color:var(--muted)}
+.hist .dots{display:flex;gap:7px;margin-left:auto}
+.hist .dots i{width:18px;height:18px;border-radius:50%;border:2.5px solid #3a4b5c}
+.hist .dots i.on{background:var(--bc);border-color:var(--bc);box-shadow:0 0 10px var(--bc)}
+.hist b{color:var(--fg);font-size:22px;margin-left:auto}
+.tag{font:800 12px var(--body);letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:#1c2a36;color:var(--muted)}
+/* columna derecha */
+aside{display:flex;flex-direction:column;gap:16px;min-height:0}
+.pn{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 24px}
+.pn h3{font:800 16px var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+#big{display:flex;align-items:center;gap:22px;margin-top:10px}
+#big .t b{display:block;font:800 64px/1 var(--display)}
+#big .t span{font:600 20px var(--body);color:var(--muted)}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:16px;align-items:end;height:170px}
+.wk .c{display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
+.wk .bar{width:100%;border-radius:10px;background:#1a2530;position:relative;overflow:hidden;flex:1;max-height:120px}
+.wk .bar i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,#0097cb,#4fc3f7);border-radius:10px}
+.wk .c.hoy .bar{outline:2px solid var(--acc);outline-offset:2px}
+.wk .c.fut .bar i{background:repeating-linear-gradient(45deg,#26384a 0 6px,#1a2530 6px 12px)}
+.wk .c b{font:700 16px var(--display);color:var(--muted)}
+.wk .c.hoy b{color:var(--fg)}
+.wk .c small{font:700 15px var(--body);color:var(--dim)}
+#man{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+#man .r{display:flex;gap:12px;align-items:flex-start;font:700 19px/1.25 var(--body)}
+#man .r i{width:12px;height:12px;border-radius:4px;flex:none;margin-top:6px}
+#man .r span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#man .r em{font-style:normal;color:var(--muted);font-weight:600}
+.leg{font:600 15px var(--body);color:var(--dim);margin-top:auto;line-height:1.4}
+#gate{position:fixed;inset:0;z-index:9;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(4,7,12,.96);color:var(--muted);font-size:22px;cursor:default}
+#gate.on{display:flex}
+#gate input{font:500 26px var(--body);padding:14px 18px;border-radius:12px;border:1px solid #2a3a4c;background:#0b131d;color:#fff;width:360px;text-align:center}
+#gate button{font:700 22px var(--display);padding:12px 34px;border-radius:12px;border:0;background:var(--acc);color:#02121a;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="stage">
+  <header>
+    <div class="ttl"><small>Contenidos · checklist del día</small><h1 id="fecha">Hoy</h1></div>
+    <div class="pbar"><div class="lb"><span id="pbT">Posteos e historias</span><span id="pbN"></span></div><div class="tr"><i id="pbI" style="width:0"></i></div></div>
+    <div class="clk"><b id="clock">--:--</b><small id="upd"></small></div>
+  </header>
+  <div id="grid"></div>
+  <aside>
+    <section class="pn"><h3>Hoy</h3><div id="big"></div></section>
+    <section class="pn"><h3>Esta semana</h3><div class="wk" id="wk"></div></section>
+    <section class="pn" style="flex:1;display:flex;flex-direction:column"><h3>Mañana sale</h3><div id="man"></div>
+      <div class="leg" id="leg">✓ se marca solo cuando el NAS ve la publicación (La Hora, Sankom, Power Fit, Plaquia). Las demás cuentas se marcan con «Publiqué en redes» en el Tablero de Contenidos.</div></section>
+  </aside>
+</div>
+<div id="gate"><div style="font:700 30px var(--display);color:var(--fg)">Contenidos · Hoy</div><div>Ingresá la contraseña del panel</div><input id="gatePw" type="password" autocomplete="current-password"><div id="gateErr" style="color:#ff8a96;min-height:24px"></div><button id="gateBtn">Entrar</button></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const TZ='America/Asuncion';let C=null;
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080),st=$('stage');st.style.transform=`scale(${s})`;st.style.left=((innerWidth-1920*s)/2)+'px';st.style.top=((innerHeight-1080*s)/2)+'px';}
+addEventListener('resize',fit);fit();
+function parts(d=new Date()){const o={};new Intl.DateTimeFormat('es-PY',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d).forEach(p=>o[p.type]=p.value);return o;}
+const today=()=>{const p=parts();return `${p.year}-${p.month}-${p.day}`;};
+function tick(){const p=parts();$('clock').textContent=p.hour+':'+p.minute;
+  const d=new Intl.DateTimeFormat('es-PY',{timeZone:TZ,weekday:'long',day:'numeric',month:'long'}).format(new Date());$('fecha').innerHTML=esc(d.charAt(0).toUpperCase()+d.slice(1));}
+tick();setInterval(tick,5000);
+function ring(pct,col,size,sw,label,fs){const r=(size-sw)/2,c=2*Math.PI*r,o=c*(1-Math.max(0,Math.min(1,pct)));
+  return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="width:${size}px;height:${size}px"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="#22303e" stroke-width="${sw}"/>
+  <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${o}" transform="rotate(-90 ${size/2} ${size/2})" style="filter:drop-shadow(0 0 6px ${col});transition:stroke-dashoffset 1.2s"/>
+  <text x="50%" y="53%" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-family="Poppins" font-weight="700" font-size="${fs}">${label}</text></svg>`;}
+const DIA=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+
+function render(){
+  if(!C)return;
+  const H=C.hoy||{},M=C.marcas||[];
+  let tot=0,ok=0;
+  const cards=M.map(m=>{const x=H[m.k]||{plan:[],n:0,ok:0,hist:0,metaH:0,extra:0};const t=x.n+x.metaH,o=x.ok+Math.min(x.hist,x.metaH);tot+=t;ok+=o;return {m,x,t,o};});
+  cards.sort((a,b)=>(b.x.n>0)-(a.x.n>0)||(b.t>0)-(a.t>0)||(b.x.extra+b.x.hist>0)-(a.x.extra+a.x.hist>0));
+  $('grid').innerHTML=cards.map(({m,x,t,o})=>{
+    const act=t>0||x.extra>0||x.hist>0,full=t>0&&o>=t;
+    const items=(x.plan||[]).map(i=>`<div class="it ${i.ok?'ok':''}"><div class="bx">✓</div><div><div class="tx">${esc(i.t)}</div><div class="mt">${esc(i.f)}${i.p?' · '+esc(i.p):''}${i.ok?(i.h?' · '+esc(i.h):i.via==='mano'?' · marcado':''):''}</div></div></div>`).join('');
+    const ex=x.extra?`<div class="extra">+${x.extra} publicado${x.extra>1?'s':''} fuera del plan${x.extraH&&x.extraH.length?' · '+x.extraH.map(esc).join(', '):''}</div>`:'';
+    const vac=!(x.plan||[]).length?`<div class="vacio">${x.extra?'':'Sin posteo programado'}</div>`:'';
+    let hs='';
+    if(x.metaH){let d='';for(let k=0;k<Math.max(x.metaH,x.hist);k++)d+=`<i class="${k<x.hist?'on':''}"></i>`;hs=`<div class="hist">Historias<div class="dots">${d}</div></div>`;}
+    else if(x.hist)hs=`<div class="hist">Historias<b>${x.hist}</b></div>`;
+    else if(!x.nas&&act)hs=`<div class="hist"><span class="tag">sin conexión al NAS</span></div>`;
+    const pct=t?o/t:0;
+    return `<div class="mc ${full?'full':''} ${act?'':'off'}" style="--bc:${m.c}">
+      <div class="mh"><div class="nm">${esc(m.n)}<small>${t?o+' de '+t+' listos':act?'publicó hoy':'descansa'}</small></div>${t?ring(pct,full?'#5ee6a0':m.c,62,7,full?'✓':Math.round(pct*100)+'%',full?24:17):''}</div>
+      <div class="items">${items}${vac}${ex}</div>${hs}</div>`;}).join('');
+  const pct=tot?ok/tot:0;
+  $('pbN').innerHTML=`<b>${ok}</b> de ${tot} listos`;$('pbI').style.width=Math.round(pct*100)+'%';
+  const pend=tot-ok,col=pct>=1?'#5ee6a0':pct>=.5?'#4fc3f7':'#ffc65c';
+  $('big').innerHTML=ring(pct,col,150,14,Math.round(pct*100)+'%',36)+`<div class="t"><b>${ok}<span style="font-size:34px;color:var(--muted)">/${tot}</span></b><span>${pend?pend+' pendiente'+(pend>1?'s':'')+' para hoy':'¡Todo publicado!'}</span></div>`;
+  const t0=today();
+  $('wk').innerHTML=(C.semana||[]).map((s,k)=>{const fut=s.d>t0,p=s.tot?s.ok/s.tot:0;return `<div class="c ${s.d===t0?'hoy':''} ${fut?'fut':''}"><small>${fut?s.tot:s.ok+'/'+s.tot}</small><div class="bar"><i style="height:${fut?100:Math.max(4,p*100)}%"></i></div><b>${DIA[k]}</b></div>`;}).join('');
+  const col_=b=>(M.find(m=>m.k===b)||{}).c||'#4fc3f7',nom=b=>(M.find(m=>m.k===b)||{}).n||b;
+  const man=(C.manana||[]);
+  $('man').innerHTML=man.length?man.slice(0,6).map(i=>`<div class="r"><i style="background:${col_(i.b)}"></i><span><em>${esc(nom(i.b))} · </em>${esc(i.t)}</span></div>`).join(''):'<div class="r" style="color:var(--dim)">Nada programado todavía</div>';
+}
+
+/* ---------- datos cifrados (mismo esquema que el panel de ventas) ---------- */
+const SALT='92a1455356041e29';let KEY=null,lastTs=0;
+try{const m=location.hash.match(/k=([^&]+)/);if(m){localStorage.setItem('cc_pw',decodeURIComponent(m[1]));history.replaceState(null,'',location.pathname);}}catch(e){}
+function hex2b(h){return new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));}
+async function mkKey(pw){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+  const bits=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:hex2b(SALT),iterations:100000},base,384));
+  return {k:await crypto.subtle.importKey('raw',bits.slice(0,32),'AES-CBC',false,['decrypt']),iv:bits.slice(32,48)};}
+async function dec(txt,K){const raw=Uint8Array.from(atob(txt.trim()),c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-CBC',iv:K.iv},K.k,raw)));}
+async function grab(f){for(const u of [f,'https://raw.githubusercontent.com/zenexparaguay/t-pnl7h2kq9x4mzw8r3vte5yb6/main/'+f]){try{const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(r.ok){const t=await r.text();if(t.length>40)return t;}}catch(e){}}return null;}
+const fmtH=d=>new Intl.DateTimeFormat('es-PY',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d);
+function stamp(){const ts=(C&&C.ts)||lastTs;if(ts){const min=(Date.now()-ts)/6e4;$('upd').innerHTML=(min>75?'⚠ ':'')+'Actualizado '+fmtH(new Date(ts));}}
+function apply(s){if(!s||!s.S||(s.ts&&s.ts<lastTs))return;lastTs=s.ts||Date.now();if(s.S.cont){C=s.S.cont;if(C.fecha!==today()){/* datos de otro día: se muestran igual hasta la próxima actualización */}}render();stamp();}
+async function pull(){if(!KEY)return;const t=await grab('data.txt');if(t)try{apply(await dec(t,KEY));}catch(e){}}
+async function unlock(pw,silent){
+  try{const K=await mkKey(pw),t=await grab('data.txt');if(!t)throw 0;const s=await dec(t,K);KEY=K;try{localStorage.setItem('cc_pw',pw);}catch(e){}
+    $('gate').classList.remove('on');apply(s);return true;}
+  catch(e){if(!silent)$('gateErr').textContent='Contraseña incorrecta';return false;}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull();});
+(async()=>{
+  let pw=null;try{pw=localStorage.getItem('cc_pw');}catch(e){}
+  if(!(pw&&await unlock(pw,true))){$('gate').classList.add('on');setTimeout(()=>$('gatePw').focus(),300);}
+  const go=async()=>{$('gateErr').textContent='';await unlock($('gatePw').value.trim());};
+  $('gateBtn').onclick=go;$('gatePw').addEventListener('keydown',e=>{if(e.key==='Enter')go();});
+  setInterval(pull,3*60000);setInterval(stamp,60000);
+  setInterval(async()=>{if(!KEY){let p=null;try{p=localStorage.getItem('cc_pw');}catch(e){}if(p)await unlock(p,true);}},30000);
+})();
+setInterval(()=>{const p=parts();if(p.hour==='04'&&p.minute==='00')location.reload();},60000);
+})();
+</script>
+</body>
+</html>
