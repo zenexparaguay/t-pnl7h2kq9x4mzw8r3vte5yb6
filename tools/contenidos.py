@@ -123,7 +123,7 @@ for x in leer(PUBS).get('publicaciones') or []:
         feed.setdefault((d, b), {}).setdefault(x.get('red') or '', []).append((TIPO.get(x.get('tipo'), 'Posteo'), h))
 IG = leer(os.path.join(HERE, 'ig.json'))
 IG_HANDLES = {'lahoradelascompras': 'lhc', 'sankomflorida': 'sk', 'powerfit.paraguay': 'pf', 'newagesystem': 'na',
-              'multigympy': 'mg', 'zenexpy': 'zx', 'bitacora.py': 'bit', 'amar.studio.py': 'amar', 'plaquiapy': 'pq'}
+              'multigympy': 'mg', 'zenexpy': 'zx', 'bitacora.py': 'bit', 'amar.studio.py': 'amar', 'plaquiapy': 'pq', 'trustvaultpy': 'tv'}
 for hd, v in (IG.get('cuentas') or {}).items():
     b = IG_HANDLES.get(hd.lower().strip('@'))
     if not b:
