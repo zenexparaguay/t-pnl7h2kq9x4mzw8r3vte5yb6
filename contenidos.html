@@ -111,7 +111,7 @@ aside{display:flex;flex-direction:column;gap:16px;min-height:0}
     <section class="pn"><h3>Hoy</h3><div id="big"></div></section>
     <section class="pn"><h3>Esta semana</h3><div class="wk" id="wk"></div></section>
     <section class="pn" style="flex:1;display:flex;flex-direction:column"><h3>Mañana sale</h3><div id="man"></div>
-      <div class="leg" id="leg">Cada red se tilda sola cuando el NAS ve la publicación: Meta (Facebook + Instagram) de La Hora, Sankom, Power Fit y Plaquia; TikTok y YouTube de La Hora. Lo demás se tilda con «Publiqué en redes» en el Tablero.</div></section>
+      <div class="leg" id="leg">Todo se tilda solo: Instagram se revisa en el perfil público de cada cuenta y Facebook, TikTok y YouTube desde el NAS. Se actualiza cada hora.</div></section>
   </aside>
 </div>
 <div id="gate"><div style="font:700 30px var(--display);color:var(--fg)">Contenidos · Hoy</div><div>Ingresá la contraseña del panel</div><input id="gatePw" type="password" autocomplete="current-password"><div id="gateErr" style="color:#ff8a96;min-height:24px"></div><button id="gateBtn">Entrar</button></div>
@@ -154,7 +154,7 @@ function render(){
     const pct=t?o/t:0;
     return `<div class="mc ${full?'full':''} ${act?'':'off'}" style="--bc:${m.c}">
       <div class="mh"><div class="nm">${esc(m.n)}<small>${t?o+' de '+t+' listos':act?'publicó hoy':'descansa'}</small></div>${t?ring(pct,full?'#5ee6a0':m.c,62,7,full?'✓':Math.round(pct*100)+'%',full?24:17):''}</div>
-      <div class="items">${items}</div>${!x.nas&&act?`<div class="hist"><span class="tag">${m.k==='amar'?'Sin conexión al NAS':'Se tilda a mano'}</span></div>`:''}</div>`;}).join('');
+      <div class="items">${items}</div></div>`;}).join('');
   const pct=tot?ok/tot:0;
   $('pbN').innerHTML=`<b>${ok}</b> de ${tot} listos`;$('pbI').style.width=Math.round(pct*100)+'%';
   const pend=tot-ok,col=pct>=1?'#5ee6a0':pct>=.5?'#4fc3f7':'#ffc65c';

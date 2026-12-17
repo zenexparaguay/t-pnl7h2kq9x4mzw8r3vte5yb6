@@ -108,17 +108,36 @@ def local(ts, utc):
     return t.strftime('%Y-%m-%d'), t.strftime('%H:%M')
 
 # Meta: Facebook e Instagram suelen llevar la misma pieza; por día y tipo se toma la red que más tenga
-meta = {}
+# Meta: Facebook e Instagram suelen llevar la misma pieza. Por día y marca se toma la fuente que más publicaciones vea:
+# Facebook o Instagram según el NAS, o el perfil público de Instagram revisado en el navegador (tools/ig.json).
+feed, hist = {}, {}
+TIPO = {'reel': 'Reel', 'video': 'Reel', 'carrusel': 'Carrusel', 'p': 'Posteo'}
 for x in leer(PUBS).get('publicaciones') or []:
     b = marca_de(x.get('cuenta'))
     if not b or not x.get('publicada'):
         continue
     d, h = x['publicada'][:10], x['publicada'][11:16]
-    tipo = 'Historia' if x.get('tipo') == 'historia' else ('Reel' if x.get('tipo') in ('reel', 'video') else ('Carrusel' if x.get('tipo') == 'carrusel' else 'Posteo'))
-    meta.setdefault((d, b, tipo), {}).setdefault(x.get('red') or '', []).append(h)
-for (d, b, tipo), porred in meta.items():
-    for h in sorted(max(porred.values(), key=len)):
+    if x.get('tipo') == 'historia':
+        hist.setdefault((d, b), {}).setdefault(x.get('red') or '', []).append(h)
+    else:
+        feed.setdefault((d, b), {}).setdefault(x.get('red') or '', []).append((TIPO.get(x.get('tipo'), 'Posteo'), h))
+IG = leer(os.path.join(HERE, 'ig.json'))
+IG_HANDLES = {'lahoradelascompras': 'lhc', 'sankomflorida': 'sk', 'powerfit.paraguay': 'pf', 'newagesystem': 'na',
+              'multigympy': 'mg', 'zenexpy': 'zx', 'bitacora.py': 'bit', 'amar.studio.py': 'amar', 'plaquiapy': 'pq'}
+for hd, v in (IG.get('cuentas') or {}).items():
+    b = IG_HANDLES.get(hd.lower().strip('@'))
+    if not b:
+        continue
+    for tp, ts in v.get('posts') or []:
+        feed.setdefault((ts[:10], b), {}).setdefault('igweb', []).append((TIPO.get(tp, 'Posteo'), ts[11:16]))
+    for ts in v.get('hist') or []:
+        hist.setdefault((ts[:10], b), {}).setdefault('igweb', []).append(ts[11:16])
+for (d, b), porred in feed.items():
+    for tipo, h in sorted(max(porred.values(), key=len), key=lambda x: x[1]):
         poner(d, b, 'Meta', tipo, h)
+for (d, b), porred in hist.items():
+    for h in sorted(max(porred.values(), key=len)):
+        poner(d, b, 'Meta', 'Historia', h)
 # TikTok y YouTube (hoy el NAS solo tiene los de La Hora)
 TTJ = leer(TT)
 for v in TTJ.get('videos') or []:
@@ -133,7 +152,7 @@ for v in leer(YT).get('videos') or []:
     try: d, h = local(v['publicado'], True)
     except Exception: continue
     poner(d, 'lhc', 'YouTube', 'Short' if (v.get('duracion_seg') or 999) <= 180 else 'Video', h)
-VERIF = {'Meta': CONECTADAS, 'TikTok': {'lhc'}, 'YouTube': {'lhc'}}
+VERIF = {'Meta': CONECTADAS | set(IG_HANDLES.values()), 'TikTok': {'lhc'}, 'YouTube': {'lhc'}}
 
 def redes(i):
     """En qué redes sale cada pieza del plan (lo que pide el Tablero: FB+IG, TikTok y Shorts)."""
@@ -170,7 +189,7 @@ def dia(d, detalle):
         meta_h = META_HIST.get(k, 0)
         out[k] = {'plan': L if detalle else None, 'n': n_tot + meta_h, 'ok': n_ok + min(len(hist), meta_h),
                   'extra': extra if detalle else len(extra), 'hist': hist if detalle else len(hist),
-                  'metaH': meta_h, 'nas': k in CONECTADAS}
+                  'metaH': meta_h, 'nas': k in VERIF['Meta']}
     return out
 
 H = hoy.isoformat()
