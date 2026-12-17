@@ -26,7 +26,8 @@ ISO = [d.isoformat() for d in dias]
 # Todas las cuentas que se trabajan. nas = cómo se llama la cuenta en el NAS (si está conectada).
 MARCAS = [
     ('lhc', 'La Hora', '#0097cb', r'hora de las compras|lahoradelascompras'),
-    ('sk', 'Sankom', '#ff4d8d', r'sankom'),
+    ('sk', 'Sankom', '#ff4d8d', r'sankom(?! ?global)'),
+    ('skg', 'Sankom Global', '#ff9ec0', r'sankom ?global'),
     ('pf', 'Power Fit', '#ff8a1f', r'power ?fit'),
     ('na', 'New Age', '#b388ff', r'new ?age'),
     ('mg', 'MultiGym', '#ff4b4b', r'multi ?gym'),
@@ -123,7 +124,7 @@ for x in leer(PUBS).get('publicaciones') or []:
         feed.setdefault((d, b), {}).setdefault(x.get('red') or '', []).append((TIPO.get(x.get('tipo'), 'Posteo'), h))
 IG = leer(os.path.join(HERE, 'ig.json'))
 IG_HANDLES = {'lahoradelascompras': 'lhc', 'sankomflorida': 'sk', 'powerfit.paraguay': 'pf', 'newagesystem': 'na',
-              'multigympy': 'mg', 'zenexpy': 'zx', 'bitacora.py': 'bit', 'amar.studio.py': 'amar', 'plaquiapy': 'pq', 'trustvaultpy': 'tv'}
+              'multigympy': 'mg', 'zenexpy': 'zx', 'bitacora.py': 'bit', 'amar.studio.py': 'amar', 'plaquiapy': 'pq', 'trustvaultpy': 'tv', 'sankomglobal': 'skg'}
 for hd, v in (IG.get('cuentas') or {}).items():
     b = IG_HANDLES.get(hd.lower().strip('@'))
     if not b:

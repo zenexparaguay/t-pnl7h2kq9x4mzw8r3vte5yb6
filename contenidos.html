@@ -35,14 +35,14 @@ header{grid-column:1/-1;display:flex;align-items:center;gap:30px}
 .clk b{display:block;font:300 52px/1 var(--display);font-variant-numeric:tabular-nums}
 .clk small{font-size:18px;color:var(--muted)}
 /* tarjetas de marca */
-#grid{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:1fr 1fr;gap:16px;min-height:0}
-.mc{--bc:#4fc3f7;position:relative;background:linear-gradient(180deg,color-mix(in srgb,var(--bc) 9%,var(--card)),var(--card) 40%);border:1px solid var(--line);border-radius:22px;padding:20px 20px 16px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+#grid{display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:1fr 1fr;gap:16px;min-height:0}
+.mc{--bc:#4fc3f7;position:relative;padding:18px 16px 14px!important;background:linear-gradient(180deg,color-mix(in srgb,var(--bc) 9%,var(--card)),var(--card) 40%);border:1px solid var(--line);border-radius:22px;padding:20px 20px 16px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
 .mc::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--bc);box-shadow:0 0 22px var(--bc)}
 .mc.full{border-color:color-mix(in srgb,var(--bc) 55%,var(--line))}
 .mc.off{opacity:.42}
 .mh{display:flex;align-items:center;gap:12px}
-.mh .nm{font:700 25px/1.1 var(--display);flex:1;min-width:0}
-.mh .nm small{display:block;font:700 15px var(--body);color:var(--muted);letter-spacing:.06em;margin-top:4px;text-transform:uppercase}
+.mh .nm{font:700 22px/1.1 var(--display);flex:1;min-width:0}
+.mh .nm small{display:block;white-space:nowrap;font:700 14px var(--body);color:var(--muted);letter-spacing:.06em;margin-top:4px;text-transform:uppercase}
 .ring{width:62px;height:62px;flex:none}
 .items{margin-top:14px;display:flex;flex-direction:column;gap:10px;flex:1;min-height:0;overflow:hidden}
 .it{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
@@ -138,7 +138,7 @@ function render(){
   const H=C.hoy||{},M=C.marcas||[];
   let tot=0,ok=0;
   const cards=M.map(m=>{const x=H[m.k]||{plan:[],n:0,ok:0,hist:0,metaH:0,extra:0};const t=x.n,o=x.ok;tot+=t;ok+=o;return {m,x,t,o};});
-  const ORD=['lhc','sk','pf','na','mg','zx','bit','amar','pq','tv'];cards.sort((a,b)=>(ORD.indexOf(a.m.k)+99)%109-(ORD.indexOf(b.m.k)+99)%109);
+  const ORD=['lhc','sk','skg','pf','na','mg','zx','bit','amar','pq','tv'];const ix=k=>{const i=ORD.indexOf(k);return i<0?99:i;};cards.sort((a,b)=>ix(a.m.k)-ix(b.m.k));
   $('grid').innerHTML=cards.map(({m,x,t,o})=>{
     const act=t>0||(x.extra||[]).length>0||(x.hist||[]).length>0,full=t>0&&o>=t;
     const RC={Meta:'#0866ff',TikTok:'#111',YouTube:'#ff0033',LinkedIn:'#0a66c2'};
