@@ -1,1 +1,50 @@
-{"fecha": "2026-12-17", "ts": "2026-12-17T20:17:47-03:00", "cuentas": {"lahoradelascompras": {"posts": [], "hist": []}, "sankomflorida": {"posts": [], "hist": []}, "sankomglobal": {"posts": [], "hist": []}, "powerfit.paraguay": {"posts": [], "hist": []}, "newagesystem": {"posts": [], "hist": []}, "multigympy": {"posts": [], "hist": []}, "zenexpy": {"posts": [], "hist": []}, "bitacora.py": {"posts": [], "hist": []}, "amar.studio.py": {"posts": [], "hist": []}, "plaquiapy": {"posts": [], "hist": []}, "trustvaultpy": {"posts": [], "hist": []}}}
+{
+ "fecha": "2026-12-18",
+ "ts": "2026-12-18T07:17:48-03:00",
+ "cuentas": {
+  "lahoradelascompras": {
+   "posts": [],
+   "hist": []
+  },
+  "sankomflorida": {
+   "posts": [],
+   "hist": []
+  },
+  "sankomglobal": {
+   "posts": [],
+   "hist": []
+  },
+  "powerfit.paraguay": {
+   "posts": [],
+   "hist": []
+  },
+  "newagesystem": {
+   "posts": [],
+   "hist": []
+  },
+  "multigympy": {
+   "posts": [],
+   "hist": []
+  },
+  "zenexpy": {
+   "posts": [],
+   "hist": []
+  },
+  "bitacora.py": {
+   "posts": [],
+   "hist": []
+  },
+  "amar.studio.py": {
+   "posts": [],
+   "hist": []
+  },
+  "plaquiapy": {
+   "posts": [],
+   "hist": []
+  },
+  "trustvaultpy": {
+   "posts": [],
+   "hist": []
+  }
+ }
+}
