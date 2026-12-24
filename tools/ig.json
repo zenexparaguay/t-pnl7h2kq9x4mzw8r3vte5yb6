@@ -1,24 +1,47 @@
 {
  "fecha": "2026-12-24",
- "ts": "2026-12-24T15:17:16-03:00",
+ "ts": "2026-12-24T16:17:41-03:00",
  "cuentas": {
   "lahoradelascompras": {
-   "posts": [],
-   "hist": []
+   "posts": [
+    [
+     "reel",
+     "2026-12-24 15:55"
+    ]
+   ],
+   "hist": [
+    "2026-12-24 15:58"
+   ]
   },
   "sankomflorida": {
-   "posts": [],
-   "hist": []
+   "posts": [
+    [
+     "reel",
+     "2026-12-24 16:00"
+    ]
+   ],
+   "hist": [
+    "2026-12-24 16:02"
+   ]
   },
   "sankomglobal": {
    "posts": [],
    "hist": []
   },
   "powerfit.paraguay": {
-   "posts": [],
+   "posts": [
+    [
+     "reel",
+     "2026-12-24 16:04"
+    ]
+   ],
    "hist": []
   },
   "newagesystem": {
+   "posts": [],
+   "hist": []
+  },
+  "multigympy": {
    "posts": [],
    "hist": []
   },
