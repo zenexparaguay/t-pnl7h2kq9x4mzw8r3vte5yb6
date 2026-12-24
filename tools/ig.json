@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-24",
- "ts": "2026-12-24T09:17:37-03:00",
+ "ts": "2026-12-24T10:16:57-03:00",
  "cuentas": {
   "lahoradelascompras": {
    "posts": [],
@@ -39,10 +39,6 @@
    "hist": []
   },
   "plaquiapy": {
-   "posts": [],
-   "hist": []
-  },
-  "trustvaultpy": {
    "posts": [],
    "hist": []
   }
