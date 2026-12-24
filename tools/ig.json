@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-24",
- "ts": "2026-12-24T14:17:20-03:00",
+ "ts": "2026-12-24T15:17:16-03:00",
  "cuentas": {
   "lahoradelascompras": {
    "posts": [],
@@ -15,6 +15,10 @@
    "hist": []
   },
   "powerfit.paraguay": {
+   "posts": [],
+   "hist": []
+  },
+  "newagesystem": {
    "posts": [],
    "hist": []
   },
