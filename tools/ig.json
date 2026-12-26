@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-26",
- "ts": "2026-12-26T09:16:02-03:00",
+ "ts": "2026-12-26T10:17:39-03:00",
  "cuentas": {
   "lahoradelascompras": {
    "posts": [
@@ -18,6 +18,10 @@
      "2026-12-24 16:00"
     ]
    ],
+   "hist": []
+  },
+  "sankomglobal": {
+   "posts": [],
    "hist": []
   },
   "powerfit.paraguay": {
@@ -49,6 +53,10 @@
      "2026-12-24 23:48"
     ]
    ],
+   "hist": []
+  },
+  "bitacora.py": {
+   "posts": [],
    "hist": []
   },
   "amar.studio.py": {
