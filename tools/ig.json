@@ -1,23 +1,13 @@
 {
- "fecha": "2027-01-01",
- "ts": "2027-01-01T17:18:18-03:00",
+ "fecha": "2027-01-02",
+ "ts": "2027-01-02T10:17:37-03:00",
  "cuentas": {
   "lahoradelascompras": {
-   "posts": [
-    [
-     "reel",
-     "2026-12-24 15:55"
-    ]
-   ],
+   "posts": [],
    "hist": []
   },
   "sankomflorida": {
-   "posts": [
-    [
-     "reel",
-     "2026-12-24 16:00"
-    ]
-   ],
+   "posts": [],
    "hist": []
   },
   "sankomglobal": {
@@ -25,12 +15,7 @@
    "hist": []
   },
   "powerfit.paraguay": {
-   "posts": [
-    [
-     "reel",
-     "2026-12-24 16:04"
-    ]
-   ],
+   "posts": [],
    "hist": []
   },
   "newagesystem": {
@@ -38,21 +23,11 @@
    "hist": []
   },
   "multigympy": {
-   "posts": [
-    [
-     "reel",
-     "2026-12-24 21:35"
-    ]
-   ],
+   "posts": [],
    "hist": []
   },
   "zenexpy": {
-   "posts": [
-    [
-     "reel",
-     "2026-12-24 23:48"
-    ]
-   ],
+   "posts": [],
    "hist": []
   },
   "bitacora.py": {
@@ -68,12 +43,7 @@
    "hist": []
   },
   "trustvaultpy": {
-   "posts": [
-    [
-     "reel",
-     "2026-12-24 21:49"
-    ]
-   ],
+   "posts": [],
    "hist": []
   }
  }
